@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanchonete Online 🍔</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🍔 Lanchonete Online</h1>
+        <p>Monte seu pedido rápido e fácil!</p>
+    </header>
+
+    <main class="container">
+        <!-- MENU -->
+        <section id="menu" class="section active">
+            <h2>Cardápio</h2>
+            <div id="menu-items" class="menu-list"></div>
+            <button class="btn btn-cart" onclick="showCart()">🛒 Ver Carrinho</button>
+        </section>
+
+        <!-- CARRINHO -->
+        <section id="cart" class="section hidden">
+            <h2>🛍️ Carrinho</h2>
+            <ul id="cart-items"></ul>
+            <p class="total">Total: <strong>R$ <span id="total">0</span></strong></p>
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="showMenu()">⬅️ Voltar</button>
+                <button class="btn btn-primary" onclick="finalizarPedido()">✅ Finalizar Pedido</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>🍟 Feito por Rafael Chagas • 2025</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

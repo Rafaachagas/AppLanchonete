@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status do Pedido 🕒</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🍔 Status do Pedido</h1>
+    </header>
+
+    <main class="container">
+        <h2>Seu pedido está a caminho! 🛵</h2>
+        <p id="cliente-info"></p>
+        <p id="tempo-info"></p>
+        <p id="pagamento-info"></p>
+
+        <button class="btn btn-primary" onclick="voltarInicio()">⬅️ Voltar ao Início</button>
+    </main>
+
+    <footer>
+        <p>🍟 Feito por Rafael Chagas • 2025</p>
+    </footer>
+
+    <script>
+        // Recupera dados do localStorage
+        const nome = localStorage.getItem("nome");
+        const endereco = localStorage.getItem("endereco");
+        const total = localStorage.getItem("total");
+        const metodo = localStorage.getItem("metodoPagamento");
+
+        // Gera tempo aleatório de entrega (20–60 min)
+        const tempo = Math.floor(Math.random() * 41) + 20;
+
+        document.getElementById("cliente-info").innerHTML = `
+            👤 <strong>${nome}</strong>, seu pedido no valor de <strong>R$ ${total}</strong> será entregue em:
+            <br>📍 <strong>${endereco}</strong>
+        `;
+
+        document.getElementById("tempo-info").innerHTML = `
+            ⏱️ Tempo estimado de entrega: <strong>${tempo} minutos</strong>
+        `;
+
+        document.getElementById("pagamento-info").innerHTML = `
+            💳 Forma de pagamento: <strong>${metodo}</strong>
+        `;
+
+        function voltarInicio() {
+            localStorage.clear();
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>

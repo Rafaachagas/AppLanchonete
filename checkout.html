@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Pedido 💳</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🧾 Finalizar Pedido</h1>
+    </header>
+
+    <main class="container">
+        <h2>Resumo do Pedido</h2>
+        <ul id="pedido-lista"></ul>
+        <p class="total">Total: R$ <strong id="pedido-total"></strong></p>
+
+        <h3>Seus Dados</h3>
+        <form id="dados-form">
+            <input type="text" id="nome" placeholder="Seu nome" required>
+            <input type="text" id="endereco" placeholder="Seu endereço" required>
+            <button type="submit" class="btn btn-success">Ir para Pagamento ➡️</button>
+        </form>
+        <button class="btn btn-secondary" onclick="voltar()">⬅️ Voltar</button>
+    </main>
+
+    <footer>
+        <p>🍟 Feito por Rafael Chagas • 2025</p>
+    </footer>
+
+    <script>
+        const lista = document.getElementById("pedido-lista");
+        const totalEl = document.getElementById("pedido-total");
+
+        const pedido = JSON.parse(localStorage.getItem("pedido")) || [];
+        const total = localStorage.getItem("total") || "0.00";
+
+        pedido.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = `${item.nome} - R$ ${item.preco.toFixed(2)}`;
+            lista.appendChild(li);
+        });
+
+        totalEl.textContent = total;
+
+        document.getElementById("dados-form").addEventListener("submit", e => {
+            e.preventDefault();
+            const nome = document.getElementById("nome").value;
+            const endereco = document.getElementById("endereco").value;
+
+            localStorage.setItem("nome", nome);
+            localStorage.setItem("endereco", endereco);
+
+            window.location.href = "pagamento.html";
+        });
+
+        function voltar() {
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>

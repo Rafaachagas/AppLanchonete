@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento 💳</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>💰 Pagamento</h1>
+    </header>
+
+    <main class="container">
+        <h2>Escolha a forma de pagamento</h2>
+
+        <form id="pagamento-form">
+            <label>
+                <input type="radio" name="pagamento" value="Dinheiro" required> 💵 Dinheiro
+            </label><br>
+
+            <label>
+                <input type="radio" name="pagamento" value="Cartão de Crédito"> 💳 Cartão de Crédito
+            </label><br>
+
+            <div id="cartao-info" class="hidden">
+                <input type="text" id="num-cartao" placeholder="Número do cartão" maxlength="16">
+                <input type="text" id="validade" placeholder="Validade (MM/AA)" maxlength="5">
+                <input type="text" id="cvv" placeholder="CVV" maxlength="3">
+            </div>
+
+            <label>
+                <input type="radio" name="pagamento" value="Pix"> ⚡ Pix
+            </label><br>
+
+            <button type="submit" class="btn btn-success">Confirmar Pedido ✅</button>
+        </form>
+
+        <button class="btn btn-secondary" onclick="voltar()">⬅️ Voltar</button>
+        <p id="mensagem" class="hidden"></p>
+    </main>
+
+    <footer>
+        <p>🍟 Feito por Rafael Chagas • 2025</p>
+    </footer>
+
+    <script>
+        // Mostrar campos do cartão apenas se for escolhido
+        const radios = document.querySelectorAll('input[name="pagamento"]');
+        const cartaoInfo = document.getElementById("cartao-info");
+
+        radios.forEach(radio => {
+            radio.addEventListener("change", () => {
+                if (radio.value === "Cartão de Crédito") {
+                    cartaoInfo.classList.remove("hidden");
+                } else {
+                    cartaoInfo.classList.add("hidden");
+                }
+            });
+        });
+
+        // Quando o usuário confirma o pagamento
+        document.getElementById("pagamento-form").addEventListener("submit", e => {
+            e.preventDefault();
+
+            const metodo = document.querySelector('input[name="pagamento"]:checked').value;
+
+            // Se for cartão, checa os campos
+            if (metodo === "Cartão de Crédito") {
+                const num = document.getElementById("num-cartao").value.trim();
+                const validade = document.getElementById("validade").value.trim();
+                const cvv = document.getElementById("cvv").value.trim();
+
+                if (!num || !validade || !cvv) {
+                    alert("Preencha todos os dados do cartão para continuar!");
+                    return;
+                }
+            }
+
+            // Armazena o método de pagamento
+            localStorage.setItem("metodoPagamento", metodo);
+
+            // Vai para a página de status do pedido
+            window.location.href = "status.html";
+        });
+
+        // Botão de voltar
+        function voltar() {
+            window.location.href = "checkout.html";
+        }
+    </script>
+</body>
+</html>
